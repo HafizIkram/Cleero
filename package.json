@@ -1,0 +1,51 @@
+{
+  "name": "dzis",
+  "version": "0.1.0",
+  "description": "A zero-cost, privacy-respecting web app that turns free-text brain-dumps into a prioritised daily to-do list using your own LLM API key",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "export": "pnpm --filter web export",
+    "build:static": "pnpm --filter web build:static",
+    "lint": "pnpm --filter web lint",
+    "lint:fix": "pnpm --filter web lint:fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter web test",
+    "test:watch": "pnpm --filter web test:watch",
+    "test:coverage": "pnpm --filter web test:coverage",
+    "type-check": "pnpm --filter web type-check",
+    "clean": "pnpm --filter web clean",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "productivity",
+    "daily-planner",
+    "ai-assistant",
+    "open-source",
+    "nextjs",
+    "supabase"
+  ],
+  "author": "dziś contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/dzis.git"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "husky": "^9.0.11",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.6.14"
+  },
+  "volta": {
+    "node": "22.18.0"
+  }
+}
