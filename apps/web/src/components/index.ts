@@ -5,3 +5,4 @@ export { Label } from './ui/label'
 
 // Re-export auth components
 export * from './auth'
+export * from './tasks'
