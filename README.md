@@ -1,4 +1,4 @@
-# Dziś - Daily Planning App
+# Cleero - Daily Planning App
 
 A comprehensive daily planner built with Next.js 14, designed to help you organize your today and prepare for tomorrow.
 
@@ -24,7 +24,7 @@ A comprehensive daily planner built with Next.js 14, designed to help you organi
 ## 📦 Project Structure
 
 ```
-dziś/
+cleero/
 ├── apps/
 │   └── web/                 # Next.js application
 ├── packages/                # Shared packages (future)
@@ -64,6 +64,7 @@ dziś/
 ## 🧪 Testing
 
 Run the test suite:
+
 ```bash
 pnpm test
 ```
@@ -71,6 +72,7 @@ pnpm test
 ## 📝 Code Quality
 
 This project uses:
+
 - ESLint for code linting
 - Prettier for code formatting
 - Husky for git hooks
@@ -79,6 +81,7 @@ This project uses:
 ## 🚀 Deployment
 
 The app is deployed as a static site to GitHub Pages:
+
 ```bash
 pnpm build:static
 ```

@@ -43,7 +43,7 @@ describe('Page', () => {
     })
 
     await waitFor(() => {
-      expect(screen.getByText('dziś')).toBeInTheDocument()
+      expect(screen.getByText('Cleero')).toBeInTheDocument()
       expect(screen.getByText('Your daily planning companion')).toBeInTheDocument()
       expect(screen.getByText('Welcome back')).toBeInTheDocument()
       expect(screen.getByText('Sign in to your account to continue')).toBeInTheDocument()

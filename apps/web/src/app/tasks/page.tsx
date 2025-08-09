@@ -5,6 +5,7 @@ import { AuthGuard, AuthPage } from '@/components/auth'
 import { TaskList, TaskForm, TaskCategories, TaskStats } from '@/components/tasks'
 import { Button } from '@/components/ui/button'
 import { UserProfile } from '@/components/auth/user-profile'
+import { Navigation } from '@/components/navigation'
 import { Plus, BarChart3, Tags } from 'lucide-react'
 import type { Task } from '@/store/tasks'
 
@@ -40,9 +41,9 @@ export default function TasksPage() {
         <header className="border-b">
           <div className="container mx-auto flex h-16 items-center justify-between px-4">
             <div className="flex items-center space-x-4">
-              <h1 className="text-xl font-bold">dziś - Tasks</h1>
+              <h1 className="text-xl font-bold">Cleero - Tasks</h1>
               <span className="text-muted-foreground text-sm">
-                {new Date().toLocaleDateString('pl-PL', {
+                {new Date().toLocaleDateString('en-US', {
                   weekday: 'long',
                   year: 'numeric',
                   month: 'long',
@@ -50,7 +51,10 @@ export default function TasksPage() {
                 })}
               </span>
             </div>
-            <UserProfile />
+            <div className="flex items-center space-x-4">
+              <Navigation />
+              <UserProfile />
+            </div>
           </div>
         </header>
 

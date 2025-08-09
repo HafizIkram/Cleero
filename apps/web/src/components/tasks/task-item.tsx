@@ -132,7 +132,7 @@ export function TaskItem({ task, onEdit }: TaskItemProps) {
                 )}
               >
                 <Calendar className="h-3 w-3" />
-                <span>{formatDate(task.due_date)}</span>
+                <span>{formatDate(new Date(task.due_date))}</span>
               </div>
             )}
 

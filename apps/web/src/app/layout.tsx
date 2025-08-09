@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Dziś - Daily Planning',
+  title: 'Cleero - Daily Planning',
   description: 'Your comprehensive daily planner for today and tomorrow',
 }
 

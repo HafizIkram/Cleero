@@ -1,8 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Brain, Wand2, AlertCircle } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { Brain, Wand2, AlertCircle, CheckCircle } from 'lucide-react'
 import { aiManager } from '@/lib/ai'
+import { useTaskStore } from '@/store/tasks'
 import type { ExtractedTask, AIResponse } from '@/lib/ai'
 
 export default function BraindumpPage() {
@@ -10,8 +12,13 @@ export default function BraindumpPage() {
   const [selectedProvider, setSelectedProvider] = useState('openai')
   const [apiKey, setApiKey] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
+  const [isAddingTasks, setIsAddingTasks] = useState(false)
   const [extractedTasks, setExtractedTasks] = useState<ExtractedTask[]>([])
   const [error, setError] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+
+  const router = useRouter()
+  const { createTask } = useTaskStore()
 
   const providers = aiManager.getAllProviders()
 
@@ -49,6 +56,44 @@ export default function BraindumpPage() {
     const savedKey = aiManager.getApiKey(providerId)
     if (savedKey) {
       setApiKey(savedKey)
+    }
+  }
+
+  const handleAddAllTasks = async () => {
+    if (extractedTasks.length === 0) return
+
+    setIsAddingTasks(true)
+    setError(null)
+    setSuccessMessage(null)
+
+    try {
+      // Convert ExtractedTask to Task format and create each task
+      for (const extractedTask of extractedTasks) {
+        const taskData = {
+          title: extractedTask.title,
+          description: extractedTask.description || '',
+          completed: false,
+          priority: extractedTask.priority || 'medium',
+          due_date: extractedTask.due_date || undefined,
+        }
+
+        await createTask(taskData)
+      }
+
+      setSuccessMessage(`Successfully added ${extractedTasks.length} tasks to your task list!`)
+
+      // Clear the braindump and tasks after successful addition
+      setTimeout(() => {
+        setBraindumpText('')
+        setExtractedTasks([])
+        setSuccessMessage(null)
+        // Navigate to tasks page
+        router.push('/tasks')
+      }, 2000)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to add tasks to Cleero')
+    } finally {
+      setIsAddingTasks(false)
     }
   }
 
@@ -130,6 +175,13 @@ export default function BraindumpPage() {
               <span>{error}</span>
             </div>
           )}
+
+          {successMessage && (
+            <div className="flex items-center space-x-2 rounded-lg border border-green-200 bg-green-50 p-4 text-green-700">
+              <CheckCircle className="h-4 w-4" />
+              <span>{successMessage}</span>
+            </div>
+          )}
         </div>
 
         <div className="space-y-6">
@@ -180,8 +232,12 @@ export default function BraindumpPage() {
                   </div>
                 ))}
 
-                <button className="mt-6 w-full rounded-lg bg-green-600 px-6 py-3 text-white transition-colors hover:bg-green-700">
-                  Add All Tasks to Cleero
+                <button
+                  onClick={handleAddAllTasks}
+                  disabled={isAddingTasks || extractedTasks.length === 0}
+                  className="mt-6 w-full rounded-lg bg-green-600 px-6 py-3 text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isAddingTasks ? 'Adding Tasks...' : 'Add All Tasks to Cleero'}
                 </button>
               </div>
             )}

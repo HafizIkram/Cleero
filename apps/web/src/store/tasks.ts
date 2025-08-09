@@ -60,9 +60,19 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
   fetchTasks: async () => {
     set({ loading: true, error: null })
     try {
+      // Get the current user
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+
+      if (!user) {
+        throw new Error('User not authenticated')
+      }
+
       const { data, error } = await supabase
         .from('tasks')
         .select('*')
+        .eq('user_id', user.id)
         .order('created_at', { ascending: false })
 
       if (error) throw error
@@ -77,7 +87,26 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
   createTask: async taskData => {
     set({ loading: true, error: null })
     try {
-      const { data, error } = await supabase.from('tasks').insert([taskData]).select().single()
+      // Get the current user
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+
+      if (!user) {
+        throw new Error('User not authenticated')
+      }
+
+      // Include user_id in the task data
+      const taskWithUserId = {
+        ...taskData,
+        user_id: user.id,
+      }
+
+      const { data, error } = await supabase
+        .from('tasks')
+        .insert([taskWithUserId])
+        .select()
+        .single()
 
       if (error) throw error
 
@@ -93,10 +122,20 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
   updateTask: async (id, updates) => {
     set({ loading: true, error: null })
     try {
+      // Get the current user
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+
+      if (!user) {
+        throw new Error('User not authenticated')
+      }
+
       const { data, error } = await supabase
         .from('tasks')
         .update(updates)
         .eq('id', id)
+        .eq('user_id', user.id)
         .select()
         .single()
 
@@ -116,7 +155,16 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
   deleteTask: async id => {
     set({ loading: true, error: null })
     try {
-      const { error } = await supabase.from('tasks').delete().eq('id', id)
+      // Get the current user
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+
+      if (!user) {
+        throw new Error('User not authenticated')
+      }
+
+      const { error } = await supabase.from('tasks').delete().eq('id', id).eq('user_id', user.id)
 
       if (error) throw error
 

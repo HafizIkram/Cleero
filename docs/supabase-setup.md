@@ -1,6 +1,6 @@
 # Supabase Environment Setup Guide
 
-This document provides instructions for setting up Supabase for the "dziś" daily planner application.
+This document provides instructions for setting up Supabase for the Cleero daily planner application.
 
 ## 1. Create Supabase Project
 
@@ -8,7 +8,7 @@ This document provides instructions for setting up Supabase for the "dziś" dail
 2. Click "New Project"
 3. Choose your organization
 4. Fill in project details:
-   - **Name**: `dzis-daily-planner`
+   - **Name**: `cleero-daily-planner`
    - **Database Password**: Generate a secure password (save it!)
    - **Region**: Choose closest to your users
    - **Pricing Plan**: Start with Free tier
