@@ -1,23 +1,65 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, act, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import Page from '../app/page'
 
-describe('Page', () => {
-  it('renders the landing page with correct content', () => {
-    render(<Page />)
+// Mock Supabase client to avoid initialization errors
+jest.mock('@/lib/supabase', () => ({
+  supabase: {
+    auth: {
+      getUser: jest.fn().mockResolvedValue({ data: { user: null }, error: null }),
+      getSession: jest.fn().mockResolvedValue({ data: { session: null }, error: null }),
+      onAuthStateChange: jest.fn().mockReturnValue({
+        data: { subscription: { unsubscribe: jest.fn() } },
+      }),
+    },
+    from: jest.fn().mockReturnValue({
+      select: jest.fn().mockReturnValue({
+        eq: jest.fn().mockReturnValue({
+          single: jest.fn().mockResolvedValue({ data: null, error: null }),
+        }),
+      }),
+    }),
+  },
+}))
 
-    expect(screen.getByText('dziś')).toBeInTheDocument()
-    expect(screen.getByText(/A zero-cost, privacy-respecting web app/)).toBeInTheDocument()
-    expect(screen.getByText('Privacy First')).toBeInTheDocument()
-    expect(screen.getByText('AI-Powered')).toBeInTheDocument()
-    expect(screen.getByText('Zero Cost')).toBeInTheDocument()
+// Mock auth store to prevent authentication state updates during testing
+jest.mock('@/store', () => ({
+  useAuthStore: jest.fn(() => ({
+    user: null,
+    profile: null,
+    loading: false,
+    initialized: true,
+    initialize: jest.fn(),
+    signIn: jest.fn(),
+    signUp: jest.fn(),
+    signOut: jest.fn(),
+  })),
+}))
+
+describe('Page', () => {
+  it('shows authentication page when user is not signed in', async () => {
+    await act(async () => {
+      render(<Page />)
+    })
+
+    await waitFor(() => {
+      expect(screen.getByText('dziś')).toBeInTheDocument()
+      expect(screen.getByText('Your daily planning companion')).toBeInTheDocument()
+      expect(screen.getByText('Welcome back')).toBeInTheDocument()
+      expect(screen.getByText('Sign in to your account to continue')).toBeInTheDocument()
+    })
   })
 
-  it('renders feature cards with descriptions', () => {
-    render(<Page />)
+  it('shows sign in form elements', async () => {
+    await act(async () => {
+      render(<Page />)
+    })
 
-    expect(screen.getByText(/Your data stays yours/)).toBeInTheDocument()
-    expect(screen.getByText(/Transform brain-dumps into organized/)).toBeInTheDocument()
-    expect(screen.getByText(/Built on Supabase free tier/)).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByLabelText('Email')).toBeInTheDocument()
+      expect(screen.getByLabelText('Password')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Sign up' })).toBeInTheDocument()
+    })
   })
 })

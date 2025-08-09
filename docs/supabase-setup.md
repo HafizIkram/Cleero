@@ -27,6 +27,7 @@ Once your project is created:
 ## 3. Configure Environment Variables
 
 1. Copy the example environment file:
+
    ```bash
    cp apps/web/.env.example apps/web/.env.local
    ```
@@ -45,6 +46,7 @@ Once your project is created:
 3. Paste it into the SQL Editor and click "Run"
 
 This will create:
+
 - `profiles` table for user profiles
 - `tasks` table for todo items
 - `time_blocks` table for calendar events
@@ -66,6 +68,7 @@ This will create:
 ## 6. Test the Setup
 
 1. Start your development server:
+
    ```bash
    npm run dev
    ```
@@ -95,6 +98,7 @@ This will create:
   - One per user per day
 
 ### Security:
+
 - Row Level Security (RLS) enabled on all tables
 - Users can only access their own data
 - Automatic profile creation for new users
@@ -102,6 +106,7 @@ This will create:
 ## 8. Next Steps
 
 With Supabase configured, you can now:
+
 - Build authentication components
 - Create task management UI
 - Implement time blocking features
@@ -116,7 +121,8 @@ With Supabase configured, you can now:
 3. **Policy errors**: Verify RLS policies are correctly set up
 
 **Useful Supabase Features:**
+
 - **Table Editor**: Browse and edit data
-- **SQL Editor**: Run custom queries  
+- **SQL Editor**: Run custom queries
 - **API Docs**: Auto-generated based on your schema
 - **Logs**: Monitor real-time activity
